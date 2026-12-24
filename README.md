@@ -2,6 +2,8 @@
 
 People make their own account on your panel. You decide who may, and what you want to know about them.
 
+Made by [Zrzur](https://zrzur.com), part of [Byteprint](https://github.com/byteprinthq): extensions and a new look for Pterodactyl v2.
+
 ![The page Sign-up with requests that wait for an answer](art/page.webp)
 
 ## What you get
@@ -173,11 +175,14 @@ cannot clean up after itself, and its two tables (`signup_people`, `signup_invit
 Tests for a panel you can break: `tests/rules.php` asks every address as nobody, as a user and as an administrator, `tests/server.php` makes a real first server,
 `tests/timing.php` measures whether the time of an answer tells that an address is known.
 
-By Zrzur.
+## Made by Zrzur
+
+This is part of [Byteprint](https://github.com/byteprinthq), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
+Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zrzur).
 
 ## Licence
 
-[PolyForm Perimeter 1.0.0](LICENSE). Copyright (c) 2026 Zrzur. In plain words (the licence itself is what counts):
+[PolyForm Perimeter 1.0.0](LICENSE). Copyright (c) 2026 [Zrzur](https://zrzur.com). In plain words (the licence itself is what counts):
 
 - You may use it for free, also on a panel you earn money with.
 - You may read the code, change it for yourself, and send changes back.
