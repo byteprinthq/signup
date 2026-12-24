@@ -1,0 +1,136 @@
+/* Your classes start with signup: so they never touch the panel's. The colours are the panel's, so every theme fits. */
+@import 'tailwindcss/theme.css' layer(theme) prefix(signup);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(signup);
+@import '@pterodactyl/sdk/theme.css';
+@source './**/*.{ts,tsx}';
+
+/* The sign-up form is there instead of the sign-in form, which lies between these two marks. */
+.signup-page ~ :has(~ .signup-end) {
+    display: none;
+}
+
+/* The language has its place in the upper corner of the page, not between the fields. */
+.signup-language {
+    position: absolute;
+    z-index: 20;
+    inset-block-start: max(0.75rem, env(safe-area-inset-top));
+    inset-inline-end: 1rem;
+    inline-size: 9rem;
+    --input: var(--card);
+    --input-border: var(--border);
+}
+
+/* Every kind of field looks like the ones of the sign-in form, whose text is easier to read than on the panel's grey. */
+.signup-box,
+.signup-admin,
+.signup-dialog {
+    --input: var(--background);
+    --input-border: var(--border);
+}
+
+/* The panel's quiet colour is hard to read on its cards, and its red on dark ones. Measured: 4.5 to 1 and more, in dark and in light. */
+:root {
+    --signup-quiet: color-mix(in oklab, var(--muted-foreground) 20%, var(--foreground));
+    --signup-red: color-mix(in oklab, var(--destructive) 25%, var(--foreground));
+}
+
+.signup-box,
+.signup-admin,
+.signup-way,
+.signup-welcome,
+.signup-user,
+.signup-dialog {
+    --muted-foreground: var(--signup-quiet);
+}
+
+/* The panel's notes know only left and right. */
+:is(.signup-no-mail, .signup-no-server) {
+    border-inline-width: 4px 1px;
+
+    > svg {
+        margin-inline: 0 0.75rem;
+    }
+}
+
+/* The sign that closes a dialog of ours stands free, without a tile. */
+[role='dialog']:has(.signup-dialog) > div:last-child > button {
+    border-color: transparent;
+    background: transparent;
+}
+
+/* The help below a switch has a paler colour of its own. */
+.signup-admin .input-help {
+    color: var(--signup-quiet);
+}
+
+.signup-red {
+    color: var(--signup-red);
+    /* As light or dark as the text, so it can be read on every theme, but clearly red. */
+    color: oklch(from var(--foreground) calc(l * 0.88 + 0.08) 0.12 25);
+}
+
+/* The panel writes its buttons, labels and card titles in capitals. Ours are plain, and so are the owner's questions. */
+:is(.signup-box, .signup-admin, .signup-welcome, .signup-user, .signup-dialog) :is(button, a, label, span, h1, h2, h3, h4, p, legend, div) {
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.signup-page {
+    padding-block-end: 2rem;
+}
+
+/* The panel's small buttons in the password field, and a link beside a box, are too small for a finger. */
+@media (pointer: coarse), (max-width: 47.99rem) {
+    .signup-box [data-field='password'] button {
+        min-inline-size: 2.5rem;
+        min-block-size: 2.5rem;
+    }
+
+    :is(.signup-admin, .signup-dialog, .signup-welcome) button:not([role='switch'], [role='checkbox']) {
+        min-block-size: 2.5rem;
+    }
+
+    .signup-tap {
+        display: inline-flex;
+        align-items: center;
+        min-block-size: 2.5rem;
+        margin-block: -0.625rem;
+    }
+}
+
+/* On the panel's lighter grey even its normal text is just under 4.5 to 1. */
+.signup-numbers {
+    --popover: var(--card);
+    --secondary: var(--card);
+    --muted: var(--card);
+}
+
+/* For programs that fill in every field. */
+.signup-more {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.signup-in {
+    animation: signup-in 160ms ease-out;
+}
+
+@keyframes signup-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .signup-in {
+        animation: none;
+    }
+
+    :is(.signup-box, .signup-admin, .signup-welcome, .signup-user, .signup-dialog) :is(a, button, label) {
+        transition: none;
+    }
+}

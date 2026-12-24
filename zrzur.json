@@ -1,0 +1,5 @@
+{ "version": 1,
+  "kinds": [
+    { "id": "waiting", "group": "other", "for": ["person"], "only": "admins", "on": true, "mail": true },
+    { "id": "arrived", "group": "other", "for": ["event"], "on": false, "mail": false }
+  ] }

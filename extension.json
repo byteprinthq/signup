@@ -1,0 +1,22 @@
+{
+  "id": "signup",
+  "name": "Sign-up",
+  "version": "1.0.0",
+  "author": "Zrzur",
+  "license": "PolyForm-Perimeter-1.0.0",
+  "icon": "art/icon.png",
+  "description": "People make their own account: openly, with an invite, from certain e-mail domains, or after an administrator has agreed.",
+  "keywords": ["register", "accounts", "invites", "users"],
+  "provider": "Signup\\SignupProvider",
+  "autoload": { "Signup\\": "php/" },
+  "requires": { "panel": "^2.0", "php": "^8.3", "sdk": "^2.0" },
+  "routes": { "root": ["signup"] },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native",
+    "prefix": "signup",
+    "screens": [
+      { "id": "main", "area": "admin", "path": "sign-up", "nav": { "label": "Sign-up", "icon": "user-round-plus", "order": 45 } }
+    ]
+  }
+}
