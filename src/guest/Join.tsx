@@ -73,6 +73,8 @@ const tooOld = 5 * 3600_000;
 function Ask({ code, info, say, fresh }: { code: string; info: FormInfo; say: Say; fresh: () => Promise<FormInfo> }) {
     const [values, setValues] = useState<Record<string, string>>({ code });
     const [answers, setAnswers] = useState<Record<string, string | boolean>>({});
+    // By page and version: a page that changed is unticked again.
+    const [ticked, setTicked] = useState<string[]>([]);
     const [wrong, setWrong] = useState<Wrong>({});
     const [captcha, setCaptcha] = useState({ answer: '', round: 0 });
     const [busy, setBusy] = useState(false);
@@ -100,12 +102,15 @@ function Ask({ code, info, say, fresh }: { code: string; info: FormInfo; say: Sa
             const { ticket, since, at_least } = Date.now() - info.since > tooOld ? await fresh() : info;
             // Who has everything filled in by the browser is faster than the form allows. The page waits, not the person.
             await new Promise((done) => setTimeout(done, Math.max(0, since + at_least * 1000 + 500 - Date.now())));
-            const { data } = await http.post<{ wait: number }>('/signup/ask', { ...values, answers, captcha: captcha.answer, ticket, language: info.language });
+            const { data } = await http.post<{ wait: number }>('/signup/ask', { ...values, answers, agreed: info.pages.filter((page) => ticked.includes(`${page.id}.${page.version}`)).map(({ id, version }) => ({ id, version })), captcha: captcha.answer, ticket, language: info.language });
             setWrong({});
             void fresh();
             setSent({ email: values.email ?? '', until: Date.now() + data.wait * 1000 });
         } catch (cause) {
-            setWrong(whatIsWrong(cause, say));
+            const found = whatIsWrong(cause, say);
+            setWrong(found);
+            // A page changed or came new meanwhile: show what is there now.
+            if (Object.keys(found).some((name) => name.startsWith('agreed.'))) void fresh();
             setCaptcha(({ round }) => ({ answer: '', round: round + 1 }));
         } finally {
             setBusy(false);
@@ -170,6 +175,26 @@ function Ask({ code, info, say, fresh }: { code: string; info: FormInfo; say: Sa
                             </div>
                         </div>
                         <Help id={`${id}-help`} error={error} help={one.help} />
+                    </div>
+                );
+            })}
+            {info.pages.map((page) => {
+                const error = wrong[`agreed.${page.id}`];
+                const id = `signup-page-${page.id}`;
+                const seen = `${page.id}.${page.version}`;
+
+                return (
+                    <div key={seen} className='signup-field signup-agree signup:space-y-1.5'>
+                        <div className='signup:flex signup:items-start signup:gap-3 signup:py-1.5'>
+                            <Checkbox id={id} checked={ticked.includes(seen)} onChange={(on) => setTicked((now) => (on ? [...now, seen] : now.filter((one) => one !== seen)))} aria-invalid={!!error || undefined} aria-describedby={`${id}-help`} className='signup:mt-0.5 signup:shrink-0' />
+                            <div className='signup:min-w-0 signup:text-sm signup:wrap-anywhere'>
+                                <label htmlFor={id}>{say('agree_page', { title: page.title })}</label>{' '}
+                                <a href={page.url} target='_blank' rel='noopener noreferrer' className='signup-tap signup:text-foreground signup:underline signup:underline-offset-4'>
+                                    {say('read')}
+                                </a>
+                            </div>
+                        </div>
+                        <Help id={`${id}-help`} error={error} />
                     </div>
                 );
             })}

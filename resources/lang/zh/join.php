@@ -49,6 +49,8 @@ return [
     'go_on' => '继续',
     'need' => '请填写此项。',
     'need_agree' => '您需要同意才能继续。',
+    'page_changed' => '此页面已更改。请重新阅读并勾选。',
+    'agree_page' => '我同意《:title》',
     'need_code' => '创建账户需要邀请码。',
     'bad_code' => '此邀请码无效。',
     'invite_over' => '此邀请已用完或已过期，请输入其他邀请码。',

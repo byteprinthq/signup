@@ -59,6 +59,7 @@ final class GuestController
             'names' => $options['names'],
             'domains' => $options['way'] === 'domains' ? $options['domains'] : [],
             'fields' => $options['fields'],
+            'pages' => Agreements::required($language),
             'captcha' => $options['captcha'] === 'none' ? null : ['kind' => $options['captcha'], 'site' => $options['captcha_site']],
             'password' => $this->passwordWords($rules),
             'language' => $language,
@@ -273,11 +274,39 @@ final class GuestController
             }
         }
         $answers = $this->checkAnswers($request, $options['fields'], $errors);
+        $agreed = $this->checkPages($request, $errors);
         if ($errors !== []) {
             throw ValidationException::withMessages($errors);
         }
 
-        return ['username' => $username, 'email' => $email, 'name_first' => $first, 'name_last' => $last, 'password' => $password, 'answers' => $answers];
+        return ['username' => $username, 'email' => $email, 'name_first' => $first, 'name_last' => $last, 'password' => $password, 'answers' => $answers, 'agreed' => $agreed];
+    }
+
+    /**
+     * Every page that asks for agreement has to be ticked, in the version that is there now: whoever saw an older one reads it again.
+     *
+     * @param  array<string, string>  $errors
+     * @return list<array{id: int, version: int}>
+     */
+    private function checkPages(Request $request, array &$errors): array
+    {
+        $given = $request->input('agreed');
+        $ticked = [];
+        foreach (is_array($given) ? $given : [] as $one) {
+            if (is_array($one) && is_int($one['id'] ?? null) && is_int($one['version'] ?? null)) {
+                $ticked[$one['id']] = $one['version'];
+            }
+        }
+        $agreed = [];
+        foreach (Agreements::required(Words::from($request)) as $page) {
+            if (($ticked[$page['id']] ?? null) === $page['version']) {
+                $agreed[] = ['id' => $page['id'], 'version' => $page['version']];
+            } else {
+                $errors["agreed.{$page['id']}"] = Words::say(isset($ticked[$page['id']]) ? 'page_changed' : 'need_agree');
+            }
+        }
+
+        return $agreed;
     }
 
     /**

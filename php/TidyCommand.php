@@ -7,12 +7,24 @@ namespace Signup;
 use Illuminate\Console\Command;
 use Pterodactyl\Facades\Activity;
 use Symfony\Component\Console\Attribute\AsCommand;
+use Throwable;
 
 #[AsCommand('signup:tidy', 'Forgets people who never confirmed their address and tells administrators who waits.')]
 final class TidyCommand extends Command
 {
     /** How long a "no" stays on the list. */
     private const int REFUSED_DAYS = 30;
+
+    /** Asked by the scheduler before it starts anything. Once an hour it runs in any case, for people whose account is gone. */
+    public static function waits(): bool
+    {
+        try {
+            return now()->minute === 0 || Person::query()->where('state', '<>', Person::JOINED)->exists();
+        } catch (Throwable) {
+            // The tables are not there yet, or not any more.
+            return false;
+        }
+    }
 
     public function handle(Desk $desk): int
     {

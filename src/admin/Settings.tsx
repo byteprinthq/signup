@@ -5,6 +5,7 @@ import { base, optionsQuery, fieldProblems, type Choices, type Options } from '.
 import Fields from './Fields';
 import { Pending, Row } from './parts';
 import { useWords } from '../words';
+import { sure } from '../step';
 
 const ways = ['approval', 'invite', 'domains', 'open', 'closed'] as const;
 
@@ -34,7 +35,7 @@ function Form({ choices, dirty, onDirty }: { choices: Choices; dirty: boolean; o
     useEffect(() => {
         if (Object.keys(wrong).length) document.querySelector('.signup-settings .signup-wrong')?.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }, [wrong]);
-    useNavigationBlocker(dirty, { message: t('leave') });
+    useNavigationBlocker(dirty, { confirm: sure(t('leave')) });
 
     const set = (more: Partial<Options>) => {
         setNow((old) => ({ ...old, ...more }));

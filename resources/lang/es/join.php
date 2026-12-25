@@ -49,6 +49,8 @@ return [
     'go_on' => 'Continuar',
     'need' => 'Rellena este campo.',
     'need_agree' => 'Tienes que aceptar para continuar.',
+    'page_changed' => 'Esta página ha cambiado. Léela de nuevo y marca la casilla.',
+    'agree_page' => 'Acepto «:title»',
     'need_code' => 'Necesitas un código de invitación para crear una cuenta.',
     'bad_code' => 'Este código no es válido.',
     'invite_over' => 'Esta invitación está agotada o ha terminado. Escribe otra.',

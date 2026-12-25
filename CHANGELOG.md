@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0
+
+- With the extension Pages: pages that ask for agreement have their tick box on the form, and who agreed to which version is kept when the account is made
+- Each tab has its own address: the browser's back button goes one tab back, and a reload stays where one was.
+- A reason you are writing is no longer lost by the Escape key or a press beside the window.
+- Every page of the panel starts faster: the addresses of Sign-up are only read when somebody asks for them
+- Tidying up only starts a program when there is something to tidy
+
 ## 1.0.0
 
 - With Zrzur Bot: administrators hear through Zrzur that people wait

@@ -27,7 +27,7 @@ final class Person extends Model
 
     protected function casts(): array
     {
-        return ['answers' => 'array', 'user_id' => 'integer', 'ends_at' => 'datetime', 'confirmed_at' => 'datetime', 'decided_at' => 'datetime', 'told_at' => 'datetime', 'welcomed_at' => 'datetime'];
+        return ['answers' => 'array', 'agreed' => 'array', 'user_id' => 'integer', 'ends_at' => 'datetime', 'confirmed_at' => 'datetime', 'decided_at' => 'datetime', 'told_at' => 'datetime', 'welcomed_at' => 'datetime'];
     }
 
     /** @return BelongsTo<Invite, $this> */

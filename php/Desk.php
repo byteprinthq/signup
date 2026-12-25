@@ -133,6 +133,10 @@ final readonly class Desk
                 'root_admin' => false,
             ] + ($language === null ? [] : ['language' => (string) $language]));
             DB::table('users')->where('id', $user->id)->update(['password' => $person->password]);
+            // Let in by hand before the address was confirmed: the ticks could be a stranger's, so Pages asks the owner instead.
+            if ($by === null || $person->confirmed_at !== null) {
+                Agreements::keep($user, $person->agreed ?? [], $person->language);
+            }
 
             $invite?->increment('used');
             $person->update([

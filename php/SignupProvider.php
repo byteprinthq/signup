@@ -22,10 +22,13 @@ final class SignupProvider extends ExtensionProvider
         // What the activity log says about sign-ups. The panel reads its own words from files, so ours are files beside them.
         $this->app->make('translation.loader')->addPath($this->extensionPath('resources', 'activity'));
 
-        $this->registerApiRoutes();
+        // Only for our own addresses: routes nobody asks for make every page of the panel slower.
+        if (OwnRoutes::needed($this->id())) {
+            $this->registerApiRoutes();
+        }
         $this->registerRootRoutes($this->extensionPath('routes', 'root.php'));
         $this->registerCommands([TidyCommand::class]);
-        $this->registerSchedule(fn (Schedule $schedule) => $schedule->command('signup:tidy')->everyFifteenMinutes());
+        $this->registerSchedule(fn (Schedule $schedule) => $schedule->command('signup:tidy')->everyFifteenMinutes()->when(TidyCommand::waits(...)));
 
         // "An account has been created for you" is for accounts an administrator makes. Who signed up knows it.
         Event::listen(function (NotificationSending $sending): ?bool {
@@ -41,7 +44,7 @@ final class SignupProvider extends ExtensionProvider
             if ($removed->identifier === 'signup') {
                 Schema::dropIfExists('signup_people');
                 Schema::dropIfExists('signup_invites');
-                DB::table('migrations')->where('migration', '2026_12_22_000000_create_signup_tables')->delete();
+                DB::table('migrations')->whereIn('migration', ['2026_12_22_000000_create_signup_tables', '2026_12_24_000000_add_agreed_to_signup_people'])->delete();
             }
         });
     }

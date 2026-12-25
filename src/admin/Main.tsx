@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Alert, Button, CopyOnClick, PageContentBlock, PageHeading, Stat, Spinner } from '@pterodactyl/sdk';
 import { useQuery } from '@tanstack/react-query';
 import { overviewQuery, type Overview } from '../api';
@@ -7,22 +7,19 @@ import { Dot, Pending } from './parts';
 import { useWords } from '../words';
 import People from './People';
 import Settings from './Settings';
+import { useAddress } from '../step';
 
 const tabs = ['people', 'invites', 'settings'] as const;
-type Tab = (typeof tabs)[number];
 
 export default function Main() {
     const { t, dir, ready } = useWords();
     const { data, error, refetch } = useQuery(overviewQuery);
-    const [tab, setTab] = useState<Tab>('people');
+    const [asked, go] = useAddress('tab');
+    const tab = tabs.find((one) => one === asked) ?? 'people';
     const [dirty, setDirty] = useState(false);
 
-    const go = (next: Tab) => {
-        if (next !== tab && (!dirty || confirm(t('leave')))) {
-            setDirty(false);
-            setTab(next);
-        }
-    };
+    // The settings ask before they are left with changes. After that nothing is unsaved any more.
+    useEffect(() => setDirty(false), [tab]);
 
     if (!ready) {
         return (
@@ -57,7 +54,7 @@ export default function Main() {
                                     const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
                                     if (!step) return;
                                     const next = tabs[(n + (getComputedStyle(event.currentTarget).direction === 'rtl' ? -step : step) + tabs.length) % tabs.length]!;
-                                    go(next);
+                                    go(next, true);
                                     document.getElementById(`signup-tab-${next}`)?.focus();
                                 }}
                                 className={`signup-tab signup:-mb-px signup:min-h-10 signup:cursor-pointer signup:border-b-2 signup:text-sm signup:font-medium signup:transition-colors signup:duration-150 ${tab === one ? 'signup:border-primary signup:text-foreground' : 'signup:border-transparent signup:text-muted-foreground signup:hover:text-foreground'}`}

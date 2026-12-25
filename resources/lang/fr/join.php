@@ -49,6 +49,8 @@ return [
     'go_on' => 'Continuer',
     'need' => 'Veuillez remplir ce champ.',
     'need_agree' => 'Vous devez accepter pour continuer.',
+    'page_changed' => 'Cette page a changé. Relisez-la et cochez la case.',
+    'agree_page' => 'J’accepte « :title »',
     'need_code' => "Il faut un code d'invitation pour créer un compte.",
     'bad_code' => "Ce code n'est pas valide.",
     'invite_over' => 'Cette invitation est épuisée ou terminée. Saisissez-en une autre.',

@@ -159,7 +159,7 @@ function Item({ person }: { person: Person }) {
                     </Button>
                 </div>
             )}
-            <Dialog open={asking !== null} onClose={() => !busy && setAsking(null)} title={t(asking === 'yes' ? 'ask_yes' : person.state === 'new' ? 'ask_forget' : 'ask_no', { name: person.username })}>
+            <Dialog open={asking !== null} onClose={() => !busy && setAsking(null)} title={t(asking === 'yes' ? 'ask_yes' : person.state === 'new' ? 'ask_forget' : 'ask_no', { name: person.username })} preventExternalClose={asking === 'no' && reason.trim() !== ''}>
                 <Inside>
                     <p className='signup:text-sm'>{t(asking === 'yes' ? 'ask_yes_text' : person.state === 'new' ? 'ask_forget_text' : 'ask_no_text', { email: person.email })}</p>
                     {asking === 'no' && person.state === 'waiting' && (

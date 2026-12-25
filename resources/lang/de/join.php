@@ -49,6 +49,8 @@ return [
     'go_on' => 'Weiter',
     'need' => 'Bitte ausfüllen.',
     'need_agree' => 'Ohne Zustimmung geht es nicht weiter.',
+    'page_changed' => 'Diese Seite wurde geändert. Lies sie noch einmal und setze den Haken.',
+    'agree_page' => 'Ich stimme „:title“ zu',
     'need_code' => 'Du brauchst einen Einladungscode, um ein Konto zu erstellen.',
     'bad_code' => 'Dieser Code ist nicht gültig.',
     'invite_over' => 'Diese Einladung ist verbraucht oder abgelaufen. Gib eine andere ein.',

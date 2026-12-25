@@ -49,6 +49,8 @@ return [
     'go_on' => 'Go on',
     'need' => 'Please fill this in.',
     'need_agree' => 'You have to agree to go on.',
+    'page_changed' => 'This page has changed. Please read it again and tick the box.',
+    'agree_page' => 'I agree to “:title”',
     'need_code' => 'You need an invite code to create an account.',
     'bad_code' => 'This code is not valid.',
     'invite_over' => 'This invite is used up or has ended. Enter another one.',

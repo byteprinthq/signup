@@ -7,6 +7,8 @@ export interface FormInfo {
     names: boolean;
     domains: string[];
     fields: Field[];
+    /** Pages of the extension Pages that have to be agreed to. */
+    pages: { id: number; title: string; url: string; version: number }[];
     captcha: { kind: 'turnstile' | 'hcaptcha'; site: string } | null;
     password: string;
     language: string;

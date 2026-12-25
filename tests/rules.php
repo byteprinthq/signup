@@ -52,6 +52,11 @@ $browser = function (): Closure {
 $fields = fn (array $answer): array => array_column(array_column($answer[1]['errors'] ?? [], 'meta'), 'source_field');
 $admin = User::query()->where('username', 'admin')->firstOrFail();
 $friend = User::query()->where('username', 'friend')->firstOrFail();
+// Stopped from outside (a time limit), the end below still runs and puts the settings back.
+if (function_exists('pcntl_signal')) {
+    pcntl_async_signals(true);
+    pcntl_signal(SIGTERM, fn () => throw new RuntimeException('stopped'));
+}
 $before = Extensions::settings('signup')->get('options', []);
 $secretBefore = Options::captchaSecret();
 /** Every limit starts anew. */
@@ -130,7 +135,7 @@ try {
     foreach ([
         'username' => ['username' => 'a b'], 'username ' => ['username' => 'ad'], 'username  ' => ['username' => 'admin'], 'username   ' => ['username' => ['x']], 'email' => ['email' => 'nope'], 'email ' => ['email' => 'x@mailinator.com'], 'email  ' => ['email' => 'x@sub.mailinator.com'], 'email   ' => ['email' => ['a@b.de']], 'email    ' => ['email' => '-x@gmail.test'],
         'password' => ['password' => 'short'], 'password ' => ['password' => ['a']], 'name_first' => ['name_first' => ''], 'answers.abcd' => ['answers' => ['terms' => true]], 'answers.abcd ' => ['answers' => ['abcd' => ['x'], 'terms' => true]], 'answers.terms' => ['answers' => ['abcd' => 'x']], 'answers.terms ' => ['answers' => ['abcd' => 'x', 'terms' => 'yes']], 'answers.pick' => ['answers' => ['abcd' => 'x', 'terms' => true, 'pick' => 'c']],
-        'form' => ['ticket' => encrypt(['signup' => time() + 60, 'id' => 'a'])], 'form ' => ['ticket' => 'x'], 'form  ' => ['ticket' => encrypt(['signup' => time() - 30000, 'id' => 'a'])], 'form   ' => ['ticket' => encrypt(['signup' => time() - 10])], 'name_last' => ['name_last' => str_repeat('é', 81)], 'name_last ' => ['name_last' => "\u{202E}\u{200B}\n"], 'username    ' => ['username' => str_repeat('a', 61)], 'username     ' => ['username' => '<b>sam</b>'], 'answers.abcd  ' => ['answers' => ['abcd' => "\u{200B}", 'terms' => true]], 'answers.abcd   ' => ['answers' => ['abcd' => str_repeat('x', 501), 'terms' => true]], 'code' => ['code' => 'WRONG-CODE'],
+        'form' => ['ticket' => encrypt(['signup' => time() + 3600, 'id' => 'a'])], 'form ' => ['ticket' => 'x'], 'form  ' => ['ticket' => encrypt(['signup' => time() - 30000, 'id' => 'a'])], 'form   ' => ['ticket' => encrypt(['signup' => time() - 10])], 'name_last' => ['name_last' => str_repeat('é', 81)], 'name_last ' => ['name_last' => "\u{202E}\u{200B}\n"], 'username    ' => ['username' => str_repeat('a', 61)], 'username     ' => ['username' => '<b>sam</b>'], 'answers.abcd  ' => ['answers' => ['abcd' => "\u{200B}", 'terms' => true]], 'answers.abcd   ' => ['answers' => ['abcd' => str_repeat('x', 501), 'terms' => true]], 'code' => ['code' => 'WRONG-CODE'],
     ] as $name => $more) { $calm(); $a = $one('POST', '/ask', $more + $good); $see("ask $name", [422, [trim($name)]], [$a[0], $fields($a)]); }
     $see('none of these is kept', 0, Person::query()->where('username', 'like', 'suptest%')->count());
     $calm([$mail]);
