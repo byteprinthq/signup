@@ -84,7 +84,7 @@ $made = [];
 foreach (glob("$root/database/migrations/*.php") ?: [] as $file) {
     $source = (string) file_get_contents($file);
     preg_match("/Schema::(create|table)\('(\w+)'/", $source, $found);
-    preg_match_all("/->(?:dateTime|timestamp|unsignedBigInteger)\('(\w+)'/", $source, $columns);
+    preg_match_all("/->(?:dateTime|timestamp|unsignedBigInteger|json|string|text|boolean|unsignedInteger)\('(\w+)'/", $source, $columns);
     if ($found[1] === 'create' ? ! Schema::hasTable($found[2]) : ! Schema::hasColumn($found[2], $columns[1][0])) {
         $migration = require $file;
         $migration->up();

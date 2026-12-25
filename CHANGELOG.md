@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- Pages stand sooner: the words are part of the page and no longer asked for at the panel
+
 ## 1.1.0
 
 - With the extension Pages: pages that ask for agreement have their tick box on the form, and who agreed to which version is kept when the account is made
