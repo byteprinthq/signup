@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { useWords } from '../words';
 import { Button, httpErrorToHuman, Label, Spinner } from '@pterodactyl/sdk';
+import { mark } from '../mark';
 
 /** A moment in the language of the panel. The full time stands in the title. */
 export function When({ at }: { at: string }) {
@@ -21,7 +22,7 @@ export function Inside({ children }: { children: ReactNode }) {
     const { dir } = useWords();
 
     return (
-        <div dir={dir} className='signup-dialog'>
+        <div ref={mark} dir={dir} className='signup-dialog'>
             {children}
         </div>
     );

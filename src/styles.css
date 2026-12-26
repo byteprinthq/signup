@@ -53,7 +53,7 @@
 }
 
 /* The sign that closes a dialog of ours stands free, without a tile. */
-[role='dialog']:has(.signup-dialog) > div:last-child > button {
+[role='dialog'][data-signup] > div:last-child > button {
     border-color: transparent;
     background: transparent;
 }

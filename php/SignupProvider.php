@@ -28,7 +28,12 @@ final class SignupProvider extends ExtensionProvider
         }
         $this->registerRootRoutes($this->extensionPath('routes', 'root.php'));
         $this->registerCommands([TidyCommand::class]);
-        $this->registerSchedule(fn (Schedule $schedule) => $schedule->command('signup:tidy')->everyFifteenMinutes()->when(TidyCommand::waits(...)));
+        $this->registerSchedule(function (Schedule $schedule): void {
+            // Inside the schedule, and only when somebody signed up: a command would start the whole panel.
+            $schedule->call(TidyCommand::now(...))->everyFifteenMinutes()->name('signup:tidy')->withoutOverlapping(15)->when(TidyCommand::waits(...));
+            // People whose account is gone without the panel saying so.
+            $schedule->call(TidyCommand::orphans(...))->hourlyAt(47)->name('signup:orphans')->withoutOverlapping(15)->when(TidyCommand::knows(...));
+        });
 
         // "An account has been created for you" is for accounts an administrator makes. Who signed up knows it.
         Event::listen(function (NotificationSending $sending): ?bool {

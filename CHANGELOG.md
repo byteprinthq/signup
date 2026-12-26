@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2
+
+- The panel reacts quicker: the look of the dialogs no longer makes the browser go over the whole page again after every small change on it
+- Quieter in the background: nothing runs on the schedule while nobody waits for an account, and the tidying no longer starts a second program
+
 ## 1.1.1
 
 - Pages stand sooner: the words are part of the page and no longer asked for at the panel
